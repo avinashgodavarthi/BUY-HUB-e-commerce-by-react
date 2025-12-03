@@ -1,0 +1,145 @@
+/* Container */
+.upi-container {
+  margin-top: 25px;
+  padding: 25px;
+  width: 350px;
+  background: rgba(20, 20, 20, 0.85);
+  border-radius: 14px;
+  border: 1px solid cyan;
+  box-shadow: 0 0 15px cyan;
+  backdrop-filter: blur(6px);
+}
+
+/* Title */
+.upi-title {
+  color: cyan;
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* Label styles */
+.select-box label,
+.upi-section label {
+  color: white;
+  font-size: 15px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Dropdown styling */
+.dropdown {
+  width: 100%;
+  padding: 12px;
+  background: #1a1a1a;
+  color: cyan;
+  border: 2px solid cyan;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+  margin-bottom: 20px; /* FIX: Larger gap below dropdown */
+  margin-top: 5px;     /* FIX: Gap above dropdown */
+  box-shadow: 0 0 10px cyan;
+}
+
+/* Spacing for UPI section */
+.upi-section {
+  margin-top: 15px;
+  margin-bottom: 25px;   /* FIX: Space before showing input box */
+}
+
+/* UPI App Icon Preview */
+.upi-icon-preview {
+  text-align: left;
+  margin: 10px 0 20px 0; /* FIX: Added spacing below icon */
+}
+
+/* Bigger icons */
+.big-icon-gpay {
+   
+  color: #bcbfc4; /* Google Pay gray */
+}
+
+.big-icon-phonepe {
+  color: #5f259f; /* PhonePe purple */
+}
+
+.big-icon-paytm {
+  color: #00b9f1; /* Paytm blue */
+}
+
+
+
+/* Input box container */
+.upi-input-box {
+  position: relative;
+  margin-top: 10px;
+  margin-bottom: 30px; /* FIX: Gap below input field */
+}
+
+/* Input field */
+.upi-input {
+  width: 100%;
+  padding: 12px;
+  background: #222; /* Gray-black */
+  border: 2px solid cyan;
+  border-radius: 10px;
+  color: cyan;
+  font-size: 16px;
+  outline: none;
+}
+
+/* Input focused */
+.upi-input:focus {
+  border-color: #00eaff;
+  background-color: #2d2d2d;
+  box-shadow: 0 0 12px cyan;
+}
+
+/* Floating label */
+.upi-input-box label {
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  color: #7efcff90;
+  transition: 0.3s ease;
+  pointer-events: none;
+}
+
+/* Floating effect */
+.upi-input:focus + label,
+.filled {
+  top: -12px;
+  left: 10px;
+  padding: 0 5px;
+  background: #111;
+  font-size: 12px;
+  color: cyan;
+}
+
+/* Green Valid Tick */
+.valid-tick {
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  font-size: 20px;
+  color: #00ff6a;
+}
+
+/* Big gap before Pay button */
+.upi-btn {
+  width: 100%;
+  padding: 14px;
+  background: cyan;
+  color: black;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 25px; /* FIX: gap above button */
+}
+
+.upi-btn:hover {
+  background: #00eaff;
+  box-shadow: 0 0 12px cyan;
+}

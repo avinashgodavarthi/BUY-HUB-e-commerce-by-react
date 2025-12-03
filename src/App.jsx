@@ -139,18 +139,22 @@
 // export default App
 
 
-// ai //
+// styling //
 
 import React, { useEffect, useState } from 'react'
 import {toast,ToastContainer} from 'react-toastify'
 import "react-toastify/dist/ReactToastify.css"
 import "./App.css"
+import Cart from './Cart'
+
+
 
 function App(){
   var[Data,setData] = useState([])
-  var[Cart,setCart] = useState([])
+  var[Cartdata,setCartdata] = useState([])
   var[Search,setSearch] = useState([])
   var[allData,setallData] = useState([])
+  var[showCart,setshowCart] = useState(false)
 
   async function fetchData(){
     var result = await fetch("https://fakestoreapi.com/products")
@@ -170,9 +174,9 @@ function App(){
   },[Search])
 
   function Addtocart(myitem){
-    var existitem = Cart.find(Cartitem=> Cartitem.id == myitem.id)
+    var existitem = Cartdata.find(Cartdataitem=> Cartdataitem.id == myitem.id)
     if(!existitem){
-        setCart([...Cart,myitem])
+        setCartdata([...Cartdata,myitem])
         toast.success("Item added to cart")
     }
     else{
@@ -180,11 +184,7 @@ function App(){
     }
   }
 
-  function Remove(myitem){
-    var newcart = Cart.filter(item=> item.id !== myitem.id)
-    setCart(newcart)
-    toast.success("Item removed from the cart")
-  }
+  
 
   var array =[
     "All",
@@ -204,11 +204,31 @@ function App(){
     }
   }
 
+
+  function showmycart(){
+    setshowCart(true)
+  }
+
+  function closeCart(){
+    setshowCart(false)
+  }
+
+
+  function Remove(myitem){
+  const newcart = Cartdata.filter(item => item.id !== myitem.id);
+  setCartdata(newcart);
+  toast.success("Item removed from the cart");
+}
+
+
+
   return(
     <div className="container">
 
       <ToastContainer position="top-right" autoClose={1000}/>
       <h1 className='title'>BUY HUB</h1>
+
+     
 
       {/* SEARCH */}
       <input 
@@ -218,7 +238,8 @@ function App(){
         type="text" 
         className="searchBar"
       />
-
+      
+       <button className='btn123' onClick={showmycart}>Cart ({Cartdata.length})</button>
 
 
       {/* CATEGORY BUTTONS */}
@@ -245,7 +266,8 @@ function App(){
               <div className="productCard">
                 <img src={item.image} alt="" className="productImg"/>
                 <h1 className="productTitle">{item.title}</h1>
-                <h2 className="productPrice">₹ {item.price}</h2>
+                 <p className="product-price">₹ {Math.floor(item.price * 80)}</p>
+
                 <button className="addBtn" onClick={()=>Addtocart(item)}>
                   Add to Cart
                 </button>
@@ -255,25 +277,24 @@ function App(){
         }
       </div>
 
-      {/* CART */}
-      <h1 className="cartHeading">Your Cart ({Cart.length})</h1>
+    {/* show popup */}
 
-      <div className="cartGrid">
-        {
-          Cart.map((item)=>{
-            return(
-              <div className="cartCard">
-                <img src={item.image} alt="" className="cartImg"/>
-                <h1 className="cartTitle">{item.title}</h1>
-                <h2 className="cartPrice">₹ {item.price}</h2>
-                <button className="removeBtn" onClick={()=>Remove(item)}>
-                  Remove
-                </button>
-              </div>
-            )
-          })
-        }
+      <div>
+          {showCart ? (
+             <div className="popup-overlay">
+              
+                <div className="popup-box">
+                   <span className="close-btn" onClick={closeCart}>close</span>
+
+                   <h2 className="popup-title">My Cart</h2>
+
+                    <Cart cartdata={Cartdata} removeItem={Remove}/> 
+                </div>
+
+             </div>
+          ) : null}
       </div>
+
 
     </div>
   )

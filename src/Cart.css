@@ -1,0 +1,30 @@
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  background: #222;
+  color: cyan;
+  border: 2px solid cyan;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background: cyan;
+  color: black;
+}
+
+.qty-number {
+  font-size: 18px;
+  color: white;
+  width: 30px;
+  text-align: center;
+  font-weight: bold;
+}
