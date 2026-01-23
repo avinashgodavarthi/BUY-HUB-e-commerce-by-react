@@ -1,5 +1,5 @@
 /* GLOBAL */
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -7,19 +7,22 @@
 }
 
 /* DARK MODE BACKGROUND */
-body{
-  background: #0f0f13;       /* deep charcoal background */
-  color: #e6e6e6;            /* light text */
+body {
+  background: #0f0f13;
+  /* deep charcoal background */
+  color: #e6e6e6;
+  /* light text */
 }
 
-.container{
+.container {
   width: 100%;
   padding: 20px;
 }
 
 /* SEARCH BAR */
-.searchBar{
-  width: 50%;
+.searchBar {
+  flex: 1;
+  max-width: 600px;
   padding: 12px;
   font-size: 16px;
   border-radius: 8px;
@@ -27,22 +30,20 @@ body{
   background: #1a1a1f;
   color: white;
   outline: none;
-  margin-bottom: 20px;
   transition: 0.3s;
-  margin-left: 380px;
 }
 
 .searchBar::placeholder {
   color: #aaa;
 }
 
-.searchBar:focus{
+.searchBar:focus {
   border-color: #6c5ce7;
-  box-shadow: 0px 0px 8px rgba(108,92,231,0.5);
+  box-shadow: 0px 0px 8px rgba(108, 92, 231, 0.5);
 }
 
 /* CATEGORY BUTTONS */
-.categoryWrapper{
+.categoryWrapper {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
@@ -51,7 +52,7 @@ body{
   align-items: center;
 }
 
-.categoryBtn{
+.categoryBtn {
   padding: 8px 15px;
   border-radius: 25px;
   border: none;
@@ -61,13 +62,13 @@ body{
   transition: 0.3s;
 }
 
-.categoryBtn:hover{
+.categoryBtn:hover {
   background: #6c5ce7;
   color: white;
 }
 
 /* PRODUCT GRID — 4 COLUMNS */
-.productGrid{
+.productGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
@@ -75,33 +76,33 @@ body{
 }
 
 /* PRODUCT CARD */
-.productCard{
+.productCard {
   background: #1a1a1f;
   padding: 15px;
   border-radius: 12px;
-  box-shadow: 0px 4px 12px rgba(0,0,0,0.7);
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.7);
   text-align: center;
   transition: 0.3s;
 }
 
-.productCard:hover{
+.productCard:hover {
   transform: translateY(-5px);
-  box-shadow: 0px 6px 20px rgba(108,92,231,0.4);
+  box-shadow: 0px 6px 20px rgba(108, 92, 231, 0.4);
 }
 
-.productImg{
+.productImg {
   width: 180px;
   height: 180px;
   object-fit: contain;
 }
 
-.productTitle{
+.productTitle {
   font-size: 16px;
   margin: 10px 0;
   color: #e6e6e6;
 }
 
-.productPrice{
+.productPrice {
   color: #81ecec;
   font-size: 20px;
   font-weight: bold;
@@ -109,7 +110,7 @@ body{
 }
 
 /* ADD BUTTON */
-.addBtn{
+.addBtn {
   padding: 10px 15px;
   background: #11de3a;
   border: none;
@@ -120,12 +121,12 @@ body{
   transition: 0.3s;
 }
 
-.addBtn:hover{
+.addBtn:hover {
   background: #518657;
 }
 
 /* CART SECTION */
-.cartHeading{
+.cartHeading {
   margin-top: 40px;
   margin-bottom: 20px;
   font-size: 28px;
@@ -133,14 +134,14 @@ body{
   color: #e6e6e6;
 }
 
-.cartGrid{
+.cartGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
 /* CART CARD */
-.cartCard{
+.cartCard {
   background: #221f26;
   padding: 15px;
   border-radius: 12px;
@@ -148,24 +149,24 @@ body{
   text-align: center;
 }
 
-.cartImg{
+.cartImg {
   width: 160px;
   height: 160px;
   object-fit: contain;
 }
 
-.cartTitle{
+.cartTitle {
   font-size: 16px;
   margin: 8px 0;
   color: #e6e6e6;
 }
 
-.cartPrice{
+.cartPrice {
   font-size: 18px;
   color: #ff7675;
 }
 
-.removeBtn{
+.removeBtn {
   padding: 10px 15px;
   background: #d63031;
   border: none;
@@ -177,48 +178,70 @@ body{
   transition: 0.3s;
 }
 
-.removeBtn:hover{
+.removeBtn:hover {
   background: #b02223;
 }
 
 /* RESPONSIVE */
-@media (max-width: 1200px){
-  .productGrid, .cartGrid{
+@media (max-width: 1200px) {
+
+  .productGrid,
+  .cartGrid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 768px){
-  .productGrid, .cartGrid{
+@media (max-width: 768px) {
+
+  .productGrid,
+  .cartGrid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 480px){
-  .productGrid, .cartGrid{
+@media (max-width: 480px) {
+
+  .productGrid,
+  .cartGrid {
     grid-template-columns: repeat(1, 1fr);
   }
+}
+
+.btn123 {
+  background-color: orangered;
+  color: white;
+  white-space: nowrap;
+}
+
+/* HEADER LAYOUT */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #333;
 }
 
 .title {
   text-align: center;
   font-size: 58px;
   font-weight: 900;
-  margin-top: 25px;
+  margin: 0;
   letter-spacing: 2px;
   color: #00eaff;
-
-  /* PURE NEON GLOW — clean & sharp */
   text-shadow:
     0 0 6px #00eaff,
     0 0 12px #00eaff;
 }
 
-
-.btn123{
-  margin-left: 100px;
-  background-color: orangered;
-  color: white;
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
 }
 
 
@@ -249,7 +272,8 @@ body{
   border-radius: 15px;
   border: 1px solid #00eaff;
   box-shadow: 0 0 20px rgba(0, 234, 255, 0.3);
-  position: relative;   /* <-- Required */
+  position: relative;
+  /* <-- Required */
 }
 
 
@@ -259,6 +283,7 @@ body{
     transform: scale(0.85);
     opacity: 0;
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -271,29 +296,36 @@ body{
   font-size: 24px;
   font-weight: 800;
   margin-bottom: 15px;
-  margin-top: 45px; /* To avoid overlapping with close button */
+  margin-top: 45px;
+  /* To avoid overlapping with close button */
   color: white;
 
- 
+
 }
 
 /* CLOSE BUTTON */
 .close-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 15px;
+  right: 15px;
   cursor: pointer;
-
   background: #00eaff;
   color: black;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   z-index: 10;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(0, 234, 255, 0.3);
 }
 
 .close-btn:hover {
-  background: #00c6db;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.6);
+  transform: scale(1.05);
 }
 
 /* CART ITEM */
@@ -329,17 +361,19 @@ body{
 /* REMOVE BUTTON */
 .remove-btn {
   margin-left: auto;
-  background: #ff4444;
-  border: none;
-  padding: 7px 12px;
-  border-radius: 6px;
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid #ff4444;
+  padding: 8px 14px;
+  border-radius: 8px;
   cursor: pointer;
-  color: white;
-  font-weight: 600;
+  color: #ff4444;
+  font-weight: 700;
+  font-size: 13px;
+  transition: 0.3s;
 }
 
 .remove-btn:hover {
-  background: #cc0000;
+  background: #ff4444;
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 68, 68, 0.4);
 }
-
-

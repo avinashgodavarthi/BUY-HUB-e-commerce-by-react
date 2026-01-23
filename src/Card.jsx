@@ -5,7 +5,7 @@ import "./Card.css"
 
 import { SiGooglepay, SiPhonepe, SiPaytm } from "react-icons/si";
 
-function Card() {
+function Card({ onSuccess }) {
   const [paymentMode, setPaymentMode] = useState("");
   const [upiApp, setUpiApp] = useState("");
   const [upiId, setUpiId] = useState("");
@@ -16,8 +16,8 @@ function Card() {
     const value = e.target.value;
     setUpiId(value);
 
-    const pattern = /^[a-zA-Z0-9.\-_]{3,}@[a-zA-Z]{3,}$/;
-    setValidUpi(pattern.test(value));
+    // Loosened validation: Accept any input with at least 3 characters
+    setValidUpi(value.length >= 3);
   }
 
   function proceedPay() {
@@ -28,6 +28,7 @@ function Card() {
 
     if (paymentMode === "cod") {
       toast.success("Order placed! Pay on delivery.");
+      if (onSuccess) onSuccess("Cash on Delivery");
       return;
     }
 
@@ -45,13 +46,14 @@ function Card() {
       }
 
       toast.success("Payment Successful!");
+      if (onSuccess) onSuccess(`UPI (${upiApp.toUpperCase()})`);
     }
   }
 
   return (
     <div className="upi-container">
-      <ToastContainer autoClose={1000} 
-      position="top-center"/>
+      <ToastContainer autoClose={1000}
+        position="top-center" />
 
       <h2 className="upi-title">Payment Options</h2>
 

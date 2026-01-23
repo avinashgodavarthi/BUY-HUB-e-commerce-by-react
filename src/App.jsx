@@ -95,7 +95,7 @@
 //       }
 
 //       </div>
-      
+
 //       {
 //         Data.map((item)=>{
 //           return(
@@ -129,7 +129,7 @@
 //         }
 
 
-        
+
 //       </div>
 
 
@@ -142,51 +142,51 @@
 // styling //
 
 import React, { useEffect, useState } from 'react'
-import {toast,ToastContainer} from 'react-toastify'
+import { toast, ToastContainer } from 'react-toastify'
 import "react-toastify/dist/ReactToastify.css"
 import "./App.css"
 import Cart from './Cart'
 
 
 
-function App(){
-  var[Data,setData] = useState([])
-  var[Cartdata,setCartdata] = useState([])
-  var[Search,setSearch] = useState([])
-  var[allData,setallData] = useState([])
-  var[showCart,setshowCart] = useState(false)
+function App() {
+  var [Data, setData] = useState([])
+  var [Cartdata, setCartdata] = useState([])
+  var [Search, setSearch] = useState([])
+  var [allData, setallData] = useState([])
+  var [showCart, setshowCart] = useState(false)
 
-  async function fetchData(){
+  async function fetchData() {
     var result = await fetch("https://fakestoreapi.com/products")
     var myres = await result.json()
     setData(myres)
     setallData(myres)
   }
 
-  useEffect(()=>{ fetchData() },[])
+  useEffect(() => { fetchData() }, [])
 
-  useEffect(()=>{
-    var filterData = allData.filter(item=> 
+  useEffect(() => {
+    var filterData = allData.filter(item =>
       item.title.toLowerCase().includes(Search.toLowerCase())
     )
     setData(filterData)
 
-  },[Search])
+  }, [Search])
 
-  function Addtocart(myitem){
-    var existitem = Cartdata.find(Cartdataitem=> Cartdataitem.id == myitem.id)
-    if(!existitem){
-        setCartdata([...Cartdata,myitem])
-        toast.success("Item added to cart")
+  function Addtocart(myitem) {
+    var existitem = Cartdata.find(Cartdataitem => Cartdataitem.id == myitem.id)
+    if (!existitem) {
+      setCartdata([...Cartdata, myitem])
+      toast.success("Item added to cart")
     }
-    else{
-        toast.warn("Item already in cart")
+    else {
+      toast.warn("Item already in cart")
     }
   }
 
-  
 
-  var array =[
+
+  var array = [
     "All",
     "men's clothing",
     "jewelery",
@@ -194,62 +194,64 @@ function App(){
     "women's clothing"
   ]
 
-  function filterCategory(myitem){
-    if(myitem === "All"){
+  function filterCategory(myitem) {
+    if (myitem === "All") {
       setData(allData)
     }
-    else{
-        var category = allData.filter(item=> item.category == myitem)
-        setData(category)
+    else {
+      var category = allData.filter(item => item.category == myitem)
+      setData(category)
     }
   }
 
 
-  function showmycart(){
+  function showmycart() {
     setshowCart(true)
   }
 
-  function closeCart(){
+  function closeCart() {
     setshowCart(false)
   }
 
 
-  function Remove(myitem){
-  const newcart = Cartdata.filter(item => item.id !== myitem.id);
-  setCartdata(newcart);
-  toast.success("Item removed from the cart");
-}
+  function Remove(myitem) {
+    const newcart = Cartdata.filter(item => item.id !== myitem.id);
+    setCartdata(newcart);
+    toast.success("Item removed from the cart");
+  }
 
 
 
-  return(
+  return (
     <div className="container">
 
-      <ToastContainer position="top-right" autoClose={1000}/>
-      <h1 className='title'>BUY HUB</h1>
+      <ToastContainer position="top-right" autoClose={1000} />
+      <header className="header">
+        <h1 className='title'>BUY HUB</h1>
 
-     
+        <div className="header-controls">
+          {/* SEARCH */}
+          <input
+            value={Search}
+            onChange={(e) => { setSearch(e.target.value) }}
+            placeholder='Search for products'
+            type="text"
+            className="searchBar"
+          />
 
-      {/* SEARCH */}
-      <input 
-        value={Search} 
-        onChange={(e)=>{setSearch(e.target.value)}}  
-        placeholder='Search for products' 
-        type="text" 
-        className="searchBar"
-      />
-      
-       <button className='btn123' onClick={showmycart}>Cart ({Cartdata.length})</button>
+          <button className='btn123' onClick={showmycart}>Cart ({Cartdata.length})</button>
+        </div>
+      </header>
 
 
       {/* CATEGORY BUTTONS */}
       <div className="categoryWrapper">
         {
-          array.map((item)=>{
-            return(
-              <button 
+          array.map((item) => {
+            return (
+              <button
                 className="categoryBtn"
-                onClick={()=>filterCategory(item)}
+                onClick={() => filterCategory(item)}
               >
                 {item}
               </button>
@@ -261,14 +263,14 @@ function App(){
       {/* PRODUCTS */}
       <div className="productGrid">
         {
-          Data.map((item)=>{
-            return(
+          Data.map((item) => {
+            return (
               <div className="productCard">
-                <img src={item.image} alt="" className="productImg"/>
+                <img src={item.image} alt="" className="productImg" />
                 <h1 className="productTitle">{item.title}</h1>
-                 <p className="product-price">₹ {Math.floor(item.price * 80)}</p>
+                <p className="product-price">₹ {Math.floor(item.price * 80)}</p>
 
-                <button className="addBtn" onClick={()=>Addtocart(item)}>
+                <button className="addBtn" onClick={() => Addtocart(item)}>
                   Add to Cart
                 </button>
               </div>
@@ -277,22 +279,22 @@ function App(){
         }
       </div>
 
-    {/* show popup */}
+      {/* show popup */}
 
       <div>
-          {showCart ? (
-             <div className="popup-overlay">
-              
-                <div className="popup-box">
-                   <span className="close-btn" onClick={closeCart}>close</span>
+        {showCart ? (
+          <div className="popup-overlay">
 
-                   <h2 className="popup-title">My Cart</h2>
+            <div className="popup-box">
+              <span className="close-btn" onClick={closeCart}>close</span>
 
-                    <Cart cartdata={Cartdata} removeItem={Remove}/> 
-                </div>
+              <h2 className="popup-title">My Cart</h2>
 
-             </div>
-          ) : null}
+              <Cart cartdata={Cartdata} removeItem={Remove} onClose={closeCart} />
+            </div>
+
+          </div>
+        ) : null}
       </div>
 
 
